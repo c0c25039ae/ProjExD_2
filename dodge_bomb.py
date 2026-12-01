@@ -66,6 +66,21 @@ def init_bb_imgs() -> tuple[list[pg.Surface],list[int]]:
     return bb_imgs,bb_accs
 
 
+def get_kk_imgs() -> dict[tuple[int,int],pg.Surface]:
+    kk_img = pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9)
+    kk_dict = {
+        (0,0):pg.transform.rotozoom(kk_img,0,1.0),
+        (5,0):pg.transform.flip(kk_img,True,False),
+        (5,-5):pg.transform.rotozoom(kk_img,-45,1.0),
+        (0,-5):pg.transform.rotozoom(kk_img,-90,1.0),
+        (-5,-5):pg.transform.rotozoom(kk_img,-135,1.0),
+        (-5,5):pg.transform.rotozoom(kk_img,-225,1.0),
+        (0,5):pg.transform.rotozoom(kk_img,-270,1.0),
+        (5,5):pg.transform.rotozoom(kk_img,-135,1.0),
+        (-5,0):pg.transform.rotozoom(kk_img,0,1.0)
+    }
+    return kk_dict
+
 
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
@@ -75,6 +90,8 @@ def main():
     kk_img = pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9)
     kk_rct = kk_img.get_rect()
     kk_rct.center = 300, 200
+
+    kk_doct = get_kk_imgs()
 
     bb_imgs,bb_accs = init_bb_imgs()
     bb_img = pg.Surface((20,20))  # 赤玉づくり
@@ -116,11 +133,12 @@ def main():
         kk_rct.move_ip(sum_mv)
         if check_bound(kk_rct) != (True,True):  # 4方向どれかしらはみ出ていたら
             kk_rct.move_ip(-sum_mv[0],-sum_mv[1])
+        kk_img = kk_doct[tuple(sum_mv)]
         screen.blit(kk_img, kk_rct)
 
         avx = vx*bb_accs[min(tmr//500,9)]
         avy = vy*bb_accs[min(tmr//500,9)]
-        bb_img= bb_imgs[min(tmr//500,9)]
+        bb_img = bb_imgs[min(tmr//500,9)]
         bb_rct.move_ip(avx,avy)  # 爆弾移動
         yoko,tate = check_bound(bb_rct)
         if not yoko:
