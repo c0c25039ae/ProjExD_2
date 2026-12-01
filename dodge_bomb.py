@@ -19,7 +19,6 @@ def check_bound(rct: pg.Rect) -> tuple[bool,bool]:
     """
     引数:こうかとんRect or 爆弾Rect (not Surface)
     戻り値:横方向・縦方向の判定結果(True:画面内 False:画面外)
-
     """
     yoko,tate = True,True
     if rct.left < 0 or WIDTH < rct.right:  # 横方向のはみだし判定
@@ -30,6 +29,10 @@ def check_bound(rct: pg.Rect) -> tuple[bool,bool]:
 
 
 def gameover(screen) -> None:
+    """
+    引数:screen...pg.display.set_mode()が入っているもの
+    戻り値:なし...表示が終わり次第、動作終了
+    """
     
     go_img = pg.Surface((WIDTH,HEIGHT))
     pg.draw.rect(go_img,(0,0,0),(0,0,WIDTH,HEIGHT),)  # 描画
