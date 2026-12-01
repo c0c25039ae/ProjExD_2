@@ -30,8 +30,8 @@ def check_bound(rct: pg.Rect) -> tuple[bool,bool]:
 
 def gameover(screen) -> None:
     """
-    引数:screen...pg.display.set_mode()が入っているもの
-    戻り値:なし...表示が終わり次第、動作終了
+    引数:screen ...pg.display.set_mode()が入っているもの
+    戻り値:なし ...表示が終わり次第、動作終了
     """
     
     go_img = pg.Surface((WIDTH,HEIGHT))
@@ -59,6 +59,10 @@ def gameover(screen) -> None:
         
     
 def init_bb_imgs() -> tuple[list[pg.Surface],list[int]]:
+    """
+    引数:なし
+    戻り値:bb_imgs,bb_accs ...それぞれ爆弾の大きさと速度変化の遷移の数値が格納されているlist
+    """
     bb_imgs=[]
     for r in range(1,11):
         bb_img = pg.Surface((20*r,20*r))
@@ -70,6 +74,11 @@ def init_bb_imgs() -> tuple[list[pg.Surface],list[int]]:
 
 
 def get_kk_imgs() -> dict[tuple[int,int],pg.Surface]:
+    """
+    引数:なし
+    戻り値:kk_dict ...8方向に動くとき画像をどの向きにするかを格納した,
+    keyが動く方向が入っているtuple,valueが画像の向きを変えるコードが入っているdict
+    """
     kk_img = pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9)
     kk_dict = {
         (0,0):pg.transform.rotozoom(kk_img,0,1.0),
