@@ -30,11 +30,10 @@ def check_bound(rct: pg.Rect) -> tuple[bool,bool]:
 
 
 def gameover(screen) -> None:
+    
     go_img = pg.Surface((WIDTH,HEIGHT))
-    pg.draw.rect(screen,(0,0,0),(0,0,WIDTH,HEIGHT),)  # 描画
-    go_img.set_alpha(150)  # うすくする
-    go_rct = go_img.get_rect()  # 爆弾の位置設定のやつ
-    go_rct.center = 550,325
+    pg.draw.rect(go_img,(0,0,0),(0,0,WIDTH,HEIGHT),)  # 描画
+    go_img.set_alpha(200)  # うすくする
 
     fono = pg.font.Font(None, 80)
     txt = fono.render("Game Over",
@@ -48,15 +47,21 @@ def gameover(screen) -> None:
     naki2_rct.center = 775,300
 
    
-    screen.blit(go_img,go_rct)
-    screen.blit(txt,[425,275])
-    screen.blit(naki_img,naki_rct)
-    screen.blit(naki_img,naki2_rct)
+    go_img.blit(txt,[425,275])
+    go_img.blit(naki_img,naki_rct)
+    go_img.blit(naki_img,naki2_rct)
+    screen.blit(go_img,(0,0))
     pg.display.update()
     time.sleep(5)
         
     
-
+def init_bb_imgs() -> tuple[list[pg.Surface],list[int]]:
+    bb_imgs=[]
+    for r in range(1,11):
+        bb_img = pg.Surface((20*r,20*r))
+        pg.draw.circle(bb_img,(255,0,0),(10*r,10*r),10*r)
+        bb_imgs.append(bb_img)
+    bb_accs = [a for a in range(1,11)]
 
 
 
@@ -84,6 +89,7 @@ def main():
 
         if kk_rct.colliderect(bb_rct):  # こうかとんと爆弾が重なったら
             print("ゲームオーバー")
+            screen.blit(bg_img, [0, 0]) 
             gameover(screen)
             return  # game over
         screen.blit(bg_img, [0, 0]) 
