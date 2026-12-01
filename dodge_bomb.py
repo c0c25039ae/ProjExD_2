@@ -1,6 +1,7 @@
 import os
 import random
 import sys
+import time
 import pygame as pg
 
 
@@ -28,10 +29,42 @@ def check_bound(rct: pg.Rect) -> tuple[bool,bool]:
     return yoko,tate
 
 
+def gameover(screen) -> None:
+    go_img = pg.Surface((WIDTH,HEIGHT))
+    pg.draw.rect(screen,(0,0,0),(0,0,WIDTH,HEIGHT),)  # 描画
+    go_img.set_alpha(150)  # うすくする
+    go_rct = go_img.get_rect()  # 爆弾の位置設定のやつ
+    go_rct.center = 550,325
+
+    fono = pg.font.Font(None, 80)
+    txt = fono.render("Game Over",
+                      True,(255,255,255))
+
+    naki_img = pg.transform.rotozoom(pg.image.load("fig/8.png"),0,0.9)
+    naki_rct = naki_img.get_rect()
+    naki_rct.center = 375,300
+
+    naki2_rct = naki_img.get_rect()
+    naki2_rct.center = 775,300
+
+   
+    screen.blit(go_img,go_rct)
+    screen.blit(txt,[425,275])
+    screen.blit(naki_img,naki_rct)
+    screen.blit(naki_img,naki2_rct)
+    pg.display.update()
+    time.sleep(5)
+        
+    
+
+
+
+
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
-    bg_img = pg.image.load("fig/pg_bg.jpg")    
+    bg_img = pg.image.load("fig/pg_bg.jpg")  
+
     kk_img = pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9)
     kk_rct = kk_img.get_rect()
     kk_rct.center = 300, 200
@@ -51,6 +84,7 @@ def main():
 
         if kk_rct.colliderect(bb_rct):  # こうかとんと爆弾が重なったら
             print("ゲームオーバー")
+            gameover(screen)
             return  # game over
         screen.blit(bg_img, [0, 0]) 
         key_lst = pg.key.get_pressed()
